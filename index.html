@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Sports TV</title>
+<style>
+body{font-family:Arial;text-align:center;background:#111;color:white;}
+input{padding:10px;margin:10px;font-size:16px;border-radius:6px;border:none;}
+button{padding:10px 20px;font-size:16px;border:none;border-radius:6px;background:#00aa55;color:white;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h2>لوحة تحكم الأدمن</h2>
+
+<input type="text" id="newCode" placeholder="اكتب الكود الجديد">
+<br>
+<button onclick="saveCode()">حفظ الكود</button>
+
+<p id="msg"></p>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyAUc2cH9gVE7RECiW19XQXjNZQxVH96sFE",
+  authDomain: "zezo-59a8d.firebaseapp.com",
+  databaseURL: "https://zezo-59a8d-default-rtdb.firebaseio.com",
+  projectId: "zezo-59a8d"
+});
+
+const db = firebase.database();
+
+// عرض الكود الحالي
+db.ref("settings/mainCode").on("value", snapshot=>{
+  if(snapshot.exists()){
+    document.getElementById("newCode").value = snapshot.val();
+  }
+});
+
+function saveCode(){
+  let code = document.getElementById("newCode").value.trim();
+
+  if(code === ""){
+    alert("اكتب كود الأول");
+    return;
+  }
+
+  db.ref("settings").set({
+    mainCode: code
+  });
+
+  document.getElementById("msg").innerText = "تم تغيير الكود لكل المستخدمين ✅";
+}
+</script>
+
+</body>
+</html>
